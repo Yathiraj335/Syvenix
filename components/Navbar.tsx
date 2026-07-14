@@ -10,11 +10,9 @@ export default function Navbar() {
   return (
     <nav className="fixed top-0 left-0 w-full z-50 backdrop-blur-xl bg-slate-950/80 border-b border-slate-800/70">
       <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-
         {/* Logo */}
 
         <a href="#" className="flex items-center gap-3 group">
-
           <Image
             src="/logo.png"
             alt="Syvenix Logo"
@@ -25,7 +23,6 @@ export default function Navbar() {
           />
 
           <div>
-
             <h2 className="text-white font-bold text-xl tracking-wide leading-none">
               Syvenix
             </h2>
@@ -33,15 +30,12 @@ export default function Navbar() {
             <p className="text-slate-400 text-xs tracking-wide">
               Technology With Purpose.
             </p>
-
           </div>
-
         </a>
 
         {/* Desktop Menu */}
 
         <div className="hidden lg:flex items-center gap-8">
-
           <a
             href="#services"
             className="text-slate-300 hover:text-white transition duration-300"
@@ -57,6 +51,13 @@ export default function Navbar() {
           </a>
 
           <a
+            href="https://experience.yathiraj.co.in"
+            className="text-slate-300 hover:text-white transition duration-300"
+          >
+            Experience Library
+          </a>
+
+          <a
             href="#about"
             className="text-slate-300 hover:text-white transition duration-300"
           >
@@ -69,7 +70,6 @@ export default function Navbar() {
           >
             Contact
           </a>
-
         </div>
 
         {/* Desktop CTA */}
@@ -104,21 +104,21 @@ export default function Navbar() {
         {/* Mobile Button */}
 
         <button
-          onClick={() => setOpen(!open)}
+          type="button"
+          aria-label={open ? "Close navigation" : "Open navigation"}
+          aria-expanded={open}
+          onClick={() => setOpen((current) => !current)}
           className="lg:hidden text-white"
         >
           {open ? <X size={28} /> : <Menu size={28} />}
         </button>
-
       </div>
 
       {/* Mobile Menu */}
 
       {open && (
         <div className="lg:hidden bg-slate-950 border-t border-slate-800">
-
           <div className="flex flex-col gap-6 p-6">
-
             <a
               href="#services"
               onClick={() => setOpen(false)}
@@ -133,6 +133,14 @@ export default function Navbar() {
               className="text-slate-300 hover:text-white transition"
             >
               Projects
+            </a>
+
+            <a
+              href="https://experience.yathiraj.co.in"
+              onClick={() => setOpen(false)}
+              className="text-slate-300 hover:text-white transition"
+            >
+              Experience Library
             </a>
 
             <a
@@ -155,6 +163,7 @@ export default function Navbar() {
               href="https://forms.gle/9EqhVPBxjCbdn7B48"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => setOpen(false)}
               className="
                 block
                 text-center
@@ -172,9 +181,7 @@ export default function Navbar() {
             >
               Book Consultation
             </a>
-
           </div>
-
         </div>
       )}
     </nav>
